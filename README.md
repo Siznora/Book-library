@@ -42,3 +42,7 @@ Connect Firebase Authentication, Firestore and protected audio storage. Add serv
 
 ## Before launch
 Add a privacy policy, terms, contact details, rights/licensing records for every title and recording, and test security rules. Never place service-account private keys in frontend code.
+
+
+## Phase 2
+See `README-PHASE-2.md` for Firebase Authentication setup, Firestore profile creation, and security rules.
