@@ -1,10 +1,10 @@
-// Replace these placeholder values with your Firebase Web App config.
-// Firebase Console -> Project settings -> Your apps -> SDK setup and configuration.
-export const firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
-  appId: "PASTE_YOUR_APP_ID"
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyAiIHcuK6fmC2pm0ayXS-SR3nIxj8MWDYU",
+  authDomain: "book-library-35b3d.firebaseapp.com",
+  projectId: "book-library-35b3d",
+  storageBucket: "book-library-35b3d.firebasestorage.app",
+  messagingSenderId: "88033819503",
+  appId: "1:88033819503:web:2ba22e77158b07581cc69a",
+  measurementId: "G-01ZQQMJFBH"
 };
