@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b10">
+  <title>Admin Dashboard — Audio Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="admin-header">
+      <a class="brand" href="index.html">♫ <span>Audio Library</span></a>
+      <div class="header-actions"><a href="index.html">View website ↗</a><button id="signOutButton" class="button secondary" hidden>Sign out</button></div>
+    </header>
+
+    <section id="accessPanel" class="panel access-panel">
+      <span class="eyebrow">SECURE ADMIN AREA</span>
+      <h1>Admin dashboard</h1>
+      <p>Sign in with the Firebase account that has the admin custom claim.</p>
+      <form id="loginForm" class="form-grid">
+        <label>Email<input id="email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="button primary" type="submit">Sign in</button>
+      </form>
+      <p id="accessMessage" class="message" role="status"></p>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="welcome-row">
+        <div><span class="eyebrow">CONTENT MANAGEMENT</span><h1>Manage audiobooks</h1><p id="adminIdentity"></p></div>
+        <button id="newBookButton" class="button primary">＋ Add audiobook</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><span>Total books</span><strong id="totalCount">0</strong></div>
+        <div class="stat"><span>Published</span><strong id="publishedCount">0</strong></div>
+        <div class="stat"><span>Drafts</span><strong id="draftCount">0</strong></div>
+      </div>
+
+      <section class="panel editor" id="editorPanel">
+        <div class="panel-heading"><div><span class="eyebrow">AUDIO LIBRARY CATALOGUE</span><h2 id="formTitle">Add a new audiobook</h2></div><button id="cancelEditButton" class="button secondary" type="button">Close</button></div>
+        <form id="bookForm">
+          <input id="bookId" type="hidden">
+          <div class="form-grid two">
+            <label>Book title *<input id="title" maxlength="140" required placeholder="e.g. The Art of Learning"></label>
+            <label>Author / narrator<input id="author" maxlength="140" placeholder="Author or narrator name"></label>
+            <label>Language *
+              <select id="language" required><option value="English">English</option><option value="Hindi">Hindi</option></select>
+            </label>
+            <label>Category *<input id="category" maxlength="80" required placeholder="e.g. Self Growth"></label>
+            <label>Duration (display text)<input id="duration" maxlength="30" placeholder="e.g. 2 hr 15 min"></label>
+            <label>Book description<textarea id="description" rows="3" maxlength="1200" placeholder="Short description (optional)"></textarea></label>
+          </div>
+          <div class="upload-grid">
+            <label class="upload-box">Audiobook audio file *<input id="audioFile" type="file" accept=".mp3,.m4a,.aac,.ogg,.wav,audio/*"><small>MP3, M4A, AAC, OGG or WAV · maximum 200 MB</small><span id="audioFileName">No new audio selected</span></label>
+            <label class="upload-box">Cover image<input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG or WebP · maximum 8 MB</small><span id="coverFileName">No new cover selected</span></label>
+          </div>
+          <div class="existing-links" id="existingLinks"></div>
+          <label class="check-row"><input id="isPublished" type="checkbox"> Publish this audiobook on the public website</label>
+          <div class="form-actions"><button class="button primary" id="saveButton" type="submit">Save audiobook</button><span id="formMessage" class="message" role="status"></span></div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><div><span class="eyebrow">YOUR CONTENT</span><h2>All audiobooks</h2></div><button id="refreshButton" class="button secondary">Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Title</th><th>Language</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead><tbody id="booksTable"><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
+        <p id="listMessage" class="message" role="status"></p>
+      </section>
+    </section>
+    <footer>Audio Library · Admin tools</footer>
+  </main>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
